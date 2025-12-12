@@ -32,16 +32,24 @@ The agent uses simple tools (like price lookups and calculations) to extend its 
 ### 1. Clone the Repository
 
 ```bash
-git https://github.com/panditpooja/ReAct-AI-Agent-From-Scatch 
+git clone https://github.com/panditpooja/ReAct-AI-Agent-From-Scatch.git
 ```
 
 ### 2. Install Dependencies
+
+Using pip:
+
+```bash
+pip install -r requirements.txt
+```
+
+Or install manually:
 
 ```bash
 pip install openai python-dotenv
 ```
 
-Or if using the notebook, run the installation cell:
+If using the notebook, you can also run the installation cell:
 
 ```python
 !pip install openai python-dotenv
@@ -49,7 +57,17 @@ Or if using the notebook, run the installation cell:
 
 ### 3. Set Up Environment Variables
 
-Create a `.env` file in the project root:
+1. Copy the example environment file:
+
+```bash
+# On Windows (PowerShell)
+Copy-Item .env.example .env
+
+# On Linux/Mac
+cp .env.example .env
+```
+
+2. Edit the `.env` file and add your API key:
 
 ```env
 OPENROUTER_API_KEY=sk-or-v1-your-actual-api-key-here
@@ -58,6 +76,8 @@ OPENROUTER_API_KEY=sk-or-v1-your-actual-api-key-here
 **Getting an API Key:**
 - For OpenRouter: Visit [https://openrouter.ai/keys](https://openrouter.ai/keys)
 - For OpenAI: Visit [https://platform.openai.com/account/api-keys](https://platform.openai.com/account/api-keys)
+
+**Note:** The `.env` file is already in `.gitignore` to protect your API key.
 
 ## 📖 Usage
 
@@ -98,12 +118,13 @@ Answer: The price of a banana is $1.2.
 ## 📁 Project Structure
 
 ```
-AI Agent/
+ReAct-AI-Agent-From-Scatch/
 │
-├── ReAct_Agent_From_Scratch.ipynb    # Main notebook with implementation
+├── ReAct_Agent_From_Scratch.ipynb     # Main notebook with implementation
+├── README.md                           # This file - project documentation
+├── requirements.txt                    # Python dependencies
+├── .env.example                        # Example environment variables file
 ├── .gitignore                          # Git ignore file
-│
-├── README.md                           # This is the Readme file for detailed overview and steps
 ```
 
 ## 🔧 Configuration
@@ -175,12 +196,25 @@ The agent currently has access to:
 1. **`get_fruit_price(fruit)`**: Returns the price of a specific fruit
 2. **`calculate_total_price(fruits)`**: Calculates total price for multiple fruits
 
+You can easily extend this by:
+1. Adding new functions
+2. Registering them in `known_actions` dictionary
+
 ## 🔍 Key Concepts
 
 ### Special Methods
 
 - **`__init__`**: Called when creating an Agent instance
 - **`__call__`**: Makes the Agent callable like a function
+
+### Architecture
+
+The agent follows the ReAct (Reasoning + Acting) pattern:
+
+1. **Agent Class**: Handles conversation with the LLM via OpenAI API
+2. **Action Functions**: Modular tools that the agent can call (e.g., `get_fruit_price`, `calculate_total_price`)
+3. **Query Function**: Orchestrates the Thought → Action → Observation loop
+4. **Regex Parsing**: Extracts actions and answers from LLM responses with flexible pattern matching
 
 ## 🤝 Contributing
 
@@ -189,6 +223,7 @@ Feel free to:
 - Improve error handling
 - Enhance the prompt
 - Add new examples
+- Improve documentation
 
 ## 📝 License
 
@@ -198,17 +233,21 @@ This project is provided as-is for educational purposes.
 
 - Built using OpenAI's GPT models via OpenRouter
 - Implements the ReAct (Reasoning + Acting) framework
+- Inspired by the paper: "ReAct: Synergizing Reasoning and Acting in Language Models"
 
 ## 🔗 Resources
 
 - [OpenRouter Documentation](https://openrouter.ai/docs)
 - [OpenAI API Documentation](https://platform.openai.com/docs)
+- [Python `re` module](https://docs.python.org/3/library/re.html)
+- [python-dotenv Documentation](https://pypi.org/project/python-dotenv/)
 
 ## ✍️ Author
 
 **Pooja Pandit**  
-Master's Student in Information Science (Machine Learning)  
+Master's in Information Science (Machine Learning)  
 The University of Arizona
 
 [![GitHub](https://img.shields.io/badge/GitHub-panditpooja-black?logo=github)](https://github.com/panditpooja)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-pooja--pandit-blue?logo=linkedin)](https://www.linkedin.com/in/pooja-pandit-177978135/)
+

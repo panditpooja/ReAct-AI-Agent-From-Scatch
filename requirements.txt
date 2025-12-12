@@ -1,0 +1,9 @@
+# Core dependencies for ReAct Agent
+openai>=1.0.0
+python-dotenv>=1.0.0
+
+# Optional: For running Jupyter Notebook
+# Uncomment the following line if you plan to use Jupyter Notebook
+# jupyter>=1.0.0
+# ipykernel>=6.0.0
+

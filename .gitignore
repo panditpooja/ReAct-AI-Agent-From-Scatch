@@ -1,4 +1,5 @@
 # Environment variables
+# Note: .env.example should be tracked (not ignored) as it serves as a template
 .env
 .env.local
 .env.*.local
